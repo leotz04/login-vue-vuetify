@@ -1,7 +1,7 @@
-<script setup>
-import HelloWorld from '@/components/HelloWorld.vue'
-</script>
-
 <template>
-  <HelloWorld />
+  <Dashboard />
 </template>
+
+<script setup lang="ts">
+import Dashboard from '@/pages/dashboard.vue'
+</script>

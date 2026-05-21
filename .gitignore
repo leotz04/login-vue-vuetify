@@ -20,3 +20,24 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Build and cache
+.cache/
+*.tsbuildinfo
+.turbo
+
+# IDE
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+
+# Temp files
+*.tmp
+*.temp
+
+# Documentation
+*.md

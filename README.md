@@ -1,23 +1,158 @@
-# Vuetify (Default)
+# Login App con Vue 3, Vuetify y Firebase
 
-This is the official scaffolding tool for Vuetify, designed to give you a head start in building your new Vuetify application. It sets up a base template with all the necessary configurations and standard directory structure, enabling you to begin development without the hassle of setting up the project from scratch.
+Una aplicación de login completa y bonita construida con Vue 3, Vuetify 3 y Firebase Authentication.
 
-## ❗️ Important Links
+## ✨ Características
 
-- 📄 [Docs](https://vuetifyjs.com/)
-- 🚨 [Issues](https://issues.vuetifyjs.com/)
-- 🏬 [Store](https://store.vuetifyjs.com/)
-- 🎮 [Playground](https://play.vuetifyjs.com/)
-- 💬 [Discord](https://community.vuetifyjs.com)
+- ✅ **Autenticación con Firebase** - Registro e inicio de sesión seguros
+- 👤 **Perfil de Usuario** - Muestra el nombre del usuario autenticado
+- 🎨 **Diseño Moderno** - Interfaz bonita y responsiva con Vuetify
+- 🔐 **Rutas Protegidas** - Las páginas requieren autenticación
+- 📱 **Responsivo** - Funciona perfectamente en móviles y desktop
+- 🌈 **Gradientes Atractivos** - Diseño visual moderno
 
-## 💿 Install
+## 🚀 Inicio Rápido
 
-Set up your project using your preferred package manager. Use the corresponding command to install the dependencies:
+### 1. Clonar o descargar el proyecto
 
-| Package Manager                                                | Command        |
-|---------------------------------------------------------------|----------------|
-| [yarn](https://yarnpkg.com/getting-started)                   | `yarn install` |
-| [npm](https://docs.npmjs.com/cli/v7/commands/npm-install)     | `npm install`  |
+```bash
+cd login-vue-vuetify
+```
+
+### 2. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 3. Configurar Firebase
+
+1. Ve a [Firebase Console](https://console.firebase.google.com/)
+2. Crea un nuevo proyecto
+3. Registra una aplicación web
+4. Copia las credenciales de configuración
+
+#### 4. Crear archivo .env.local
+
+Crea un archivo `.env.local` en la raíz del proyecto con tus credenciales:
+
+```env
+VITE_FIREBASE_API_KEY=tu_api_key_aqui
+VITE_FIREBASE_AUTH_DOMAIN=tu_proyecto.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=tu_proyecto
+VITE_FIREBASE_STORAGE_BUCKET=tu_proyecto.appspot.com
+VITE_FIREBASE_MESSAGING_SENDER_ID=tu_messaging_sender_id
+VITE_FIREBASE_APP_ID=tu_app_id
+```
+
+### 5. Ejecutar la aplicación
+
+```bash
+npm run dev
+```
+
+La aplicación estará disponible en `http://localhost:5173`
+
+## 📁 Estructura del Proyecto
+
+```
+src/
+├── components/
+│   ├── LoginForm.vue       # Componente de formulario de login
+│   └── RegisterForm.vue    # Componente de formulario de registro
+├── pages/
+│   ├── index.vue           # Página principal/dashboard
+│   ├── login.vue           # Página de login
+│   ├── register.vue        # Página de registro
+│   └── dashboard.vue       # Dashboard con bienvenida
+├── router/
+│   └── index.ts            # Rutas y guardias de autenticación
+├── stores/
+│   └── auth.ts             # Store Pinia para autenticación
+└── services/
+    └── firebase.ts         # Configuración de Firebase
+```
+
+## 🔐 Autenticación
+
+### Login
+- Email y contraseña
+- Validaciones en tiempo real
+- Mensajes de error descriptivos
+
+### Registro
+- Nombre completo
+- Email y contraseña
+- Confirmación de contraseña
+- Validaciones completas
+
+### Dashboard/Bienvenida
+- Muestra el nombre del usuario
+- Información del perfil
+- Estadísticas del usuario
+- Botón para cerrar sesión
+
+## 🛡️ Rutas Protegidas
+
+Las siguientes rutas requieren autenticación:
+- `/` - Dashboard principal
+
+Las siguientes rutas no requieren autenticación:
+- `/login` - Página de login
+- `/register` - Página de registro
+
+Si intentas acceder a una ruta protegida sin estar autenticado, serás redirigido a `/login`.
+
+## 🎨 Personalización
+
+Puedes personalizar:
+
+- **Colores**: Edita `src/plugins/vuetify.ts`
+- **Formularios**: Edita los componentes en `src/components/`
+- **Páginas**: Edita las páginas en `src/pages/`
+- **Temas**: Personaliza el tema de Vuetify
+
+## 🧪 Comandos Disponibles
+
+```bash
+# Desarrollo
+npm run dev
+
+# Build para producción
+npm run build
+
+# Preview del build
+npm run preview
+
+# Verificar tipos TypeScript
+npm run type-check
+
+# Linter
+npm run lint
+```
+
+## 📦 Dependencias Principales
+
+- **Vue 3** - Framework progresivo
+- **Vuetify 3** - Librería de componentes Material Design
+- **Vue Router 4** - Enrutamiento
+- **Pinia** - State management
+- **Firebase** - Autenticación en la nube
+
+## 🔒 Notas de Seguridad
+
+- Las contraseñas deben tener al menos 6 caracteres
+- Usa HTTPS en producción
+- Guarda tus credenciales de Firebase seguras (usa variables de entorno)
+- No compartas tu archivo `.env.local`
+
+## 📝 Licencia
+
+MIT
+
+## 🤝 Soporte
+
+Si tienes dudas sobre Firebase, visita la [documentación oficial](https://firebase.google.com/docs/auth).
 | [pnpm](https://pnpm.io/installation)                          | `pnpm install` |
 | [bun](https://bun.sh/#getting-started)                        | `bun install`  |
 

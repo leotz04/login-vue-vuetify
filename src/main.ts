@@ -13,6 +13,9 @@ import App from './App.vue'
 // Composables
 import { createApp } from 'vue'
 
+// Auth
+import { useAuthStore } from '@/stores/auth'
+
 // Styles
 import 'unfonts.css'
 
@@ -20,4 +23,8 @@ const app = createApp(App)
 
 registerPlugins(app)
 
-app.mount('#app')
+// Inicializar autenticación antes de montar la app
+const authStore = useAuthStore()
+authStore.initAuth().then(() => {
+  app.mount('#app')
+})
